@@ -1,5 +1,12 @@
 [
   {
+    "day": "2026-11-29",
+    "title": "The reset email wasn't yours",
+    "duration_s": 269,
+    "audio": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-11-29.mp3",
+    "script": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-11-29.md"
+  },
+  {
     "day": "2026-11-28",
     "title": "The file server is the foothold",
     "duration_s": 417,

@@ -1,0 +1,52 @@
+{
+  "day": "2026-11-29",
+  "title": "The reset email wasn't yours",
+  "overview": "College Board confirms a breach affecting account registration and financial aid systems, while pCloud Pass investigates unexpected device connections. There's also a signed-installer twist in the SoftwareOK compromise, ransomware reaching a water plant's local government, and a GPAC update to stop remote file reads.",
+  "duration_s": 269,
+  "chars": 3986,
+  "audio": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-11-29.mp3",
+  "script": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-11-29.md",
+  "paragraphs": [
+    "Good morning, it's 5:22 AM. Sunday, the twenty-ninth of November, twenty twenty-six.",
+    "An unexpected password change is bad enough. Getting one while your financial aid deadline is days away is properly nasty. College Board, the US organisation behind the SAT, confirmed on Friday that attackers reached its account registration and CSS Profile financial aid systems after students reported password changes on Thanksgiving. The reset emails all named North Bergen, New Jersey, as the device location.",
+    "College Board told BleepingComputer the attackers used AI-powered tools to find a hole in its professional-account signup page. Exploiting it let them initiate password resets and read registration names and email addresses. A linked third-party vendor holding financial aid data was breached too. The AI angle gets attention; what bothers me is a signup page opening a route into accounts at exactly this point in the application calendar.",
+    "College Board says a small portion of users is affected, without giving a number, and that test scores and exam questions weren't accessed. But CSS Profile and its document service, IDOC, hold family financial paperwork, including Social Security numbers and tax returns. That doesn't establish which documents were taken. New registrations and CSS Profile access are off, although logins still work, and some aid deadlines fall on Tuesday, December the first. Affected students and SAT proctors are due password resets: use College Board's own channels rather than trusting whatever arrives next.",
+    "And an account alert doesn't tell you the whole story at pCloud Pass either. The Swiss password-manager provider has confirmed an attack after users found unknown devices connected to their accounts, despite having two-factor authentication switched on. In every reported case, the device was called “pd” and connected from two addresses on pCloud's own Luxembourg infrastructure. That's the detail I'd want explained.",
+    "pCloud says a small number of email addresses were exposed and login attempts were made; stored data remains encrypted behind the Master Password, and its Cloud Storage service is unaffected. It hasn't said how the attackers got in, or when. It's the third password-manager security incident this month. If you use pCloud Pass, check its notification and your device list. Change the Master Password if a sign-in wasn't yours, but treat any message asking you to hand it over as phishing.",
+    "Trust gets another knock on the installer side: yesterday's poisoned Q-Dir and DesktopOK downloads carried a certificate issued to their legitimate developer, Nenad Hrg, AhnLab's ASEC says, and the Python RAT screens for one thousand two hundred and six antivirus and EDR processes. Check installer SHA-256 hashes; a valid signature isn't enough here. And malware's reach beyond its first victim shows up in a separate November incident: according to ThreatDown, Booba ransomware hit an East Coast water treatment plant and then reached the network of the local government overseeing it, with no evidence of disrupted water operations.",
+    "For a more straightforward maintenance job, GPAC, the multimedia framework, needs updating if you expose its httpout filter: CVE-2026-138294, scored seven point five, lets unauthenticated GET or HEAD requests containing dot-dot-slash escape the configured serving root and read files accessible to the GPAC process, potentially including TLS private keys or credentials. Upgrade versions before 26 point 07 point 0 to that release or later.",
+    "I'd put an exposed GPAC service into today's patch window. For an unexplained pCloud device, I'd save the alert details before changing the Master Password; the missing explanation is worth watching for. Hope your Sunday gives you a quiet stretch.",
+    "five twenty-two AM, brought to you by Lab five twenty-two, a technology partner for mid-market businesses, providing cyber security services and enterprise operational software. Find us at lab five twenty-two dot co dot uk."
+  ],
+  "sources": {
+    "cves": [
+      "CVE-2026-138294"
+    ],
+    "news": [
+      {
+        "id": "400d2833-5dcd-442a-8fb1-11f3ce563e5c",
+        "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+        "title": "College Board confirms data breach after unauthorized password changes",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "9878b8b1-799a-44f2-a925-e3a484e3e490",
+        "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+        "title": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "8651988d-20bf-48b4-812a-46c8101e901a",
+        "url": "https://databreaches.net/2026/11/28/booba-ransomware-attack-on-water-plant-reveals-monitoring-blind-spot/",
+        "title": "Booba Ransomware Attack on Water Plant Reveals Monitoring Blind Spot",
+        "source": "DataBreaches.net"
+      },
+      {
+        "id": "7d5095a5-239e-44f5-8cab-11b7398d5941",
+        "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
+        "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
+        "source": "The Hacker News"
+      }
+    ]
+  }
+}
