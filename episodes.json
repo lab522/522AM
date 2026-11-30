@@ -1,5 +1,12 @@
 [
   {
+    "day": "2026-11-30",
+    "title": "The rigs worked, the thief got paid",
+    "duration_s": 263,
+    "audio": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-11-30.mp3",
+    "script": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-11-30.md"
+  },
+  {
     "day": "2026-11-29",
     "title": "The reset email wasn't yours",
     "duration_s": 269,

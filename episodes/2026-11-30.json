@@ -1,0 +1,62 @@
+{
+  "day": "2026-11-30",
+  "title": "The rigs worked, the thief got paid",
+  "overview": "False internet routes are diverting Bitcoin miners' work so an attacker can collect the rewards. Cryptographers form a review group amid unverified encryption rumours, while a backdoored PHP tool and two breaches put trust in outside services under scrutiny.",
+  "duration_s": 263,
+  "chars": 4048,
+  "audio": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-11-30.mp3",
+  "script": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-11-30.md",
+  "paragraphs": [
+    "Good morning, it's 5:22 AM. Monday, the thirtieth of November, twenty twenty-six.",
+    "Nobody needed to touch the mining rigs. They kept doing the expensive work; someone else collected the Bitcoin. An attacker has been announcing false BGP routes for mining pools' IP addresses, pulling miners' traffic towards servers the attacker controls. The campaigns began on November the twentieth, targeting Latin America before spreading to other continents and hitting multiple mining services. Braiins, the mining service, said the attack was still happening when it published its findings on November the twenty-fifth.",
+    "The clever, nasty bit is what happens after that diversion. Stratum is how rigs get work from a pool and send their results back. Its older version, Stratum v1, runs in plaintext, so someone on the path can rewrite those submissions. The attacker hands the stolen work to the real pool as their own and takes the payout. Your electricity bill, their reward. What bothers me is that a perfectly busy rig isn't evidence that you're getting paid for its work.",
+    "Braiins says rigs using Stratum v2, or v1 wrapped in TLS, aren't affected. If you operate mining rigs or host them for customers, I'd check that connection before spending time inspecting the rigs themselves. Move to Stratum v2, or enable TLS for v1. Braiins also recommends a proxy on the rig connecting directly to the intended mining pool.",
+    "That's an attack on traffic without encryption. The weekend's much louder crypto discussion is about whether encryption itself has been broken — and there's no public evidence supporting that claim. Academic and industry cryptographers have formed the Cryptography Incident Review Group, announced by Steve Weis, who works at Anthropic, after Saturday's Guardian story about rumours of discoveries at frontier AI labs. It's an independent group, not an Anthropic team; no company has confirmed such work.",
+    "The specific rumour is a polynomial-time method for factoring large numbers. If a practical method existed, it could allow recovery of RSA private keys. That's a serious claim, not a finding. Coinbase said on Saturday it had seen no specific, actionable information pointing to an immediate practical threat to modern cryptography. The new group hasn't said whether its work connects to the AI discussion, or explained how it'll choose cases and publish findings. I'd welcome independent scrutiny. I wouldn't turn a weekend rumour into an emergency re-keying exercise: there's nothing to patch, and existing quantum-readiness planning should stay on track.",
+    "Back in the world of things you can actually check, SANS ISC says the free PHP obfuscator at obfuscator dot tools adds a backdoor to code pasted into it, enabling arbitrary file uploads through mrz.php. If you've used it, search your web roots for mrz.php; hiding your code shouldn't mean hiding someone else's access inside it. And on access to hosted systems, hackers infiltrated the US Air Force's Cloud One platform early this year, according to a person familiar with the incident, who called it a minor nuisance that missed mission-critical and classified systems. The Pentagon's Cyber Defense Command has mitigated the threat, and the incident remains under investigation.",
+    "A separate hosted-service breach reached customer data: New Balance Japan says up to three point seven four million online-store customer records were exposed after unauthorised access to provider PLAID's KARTE analytics platform. If you send customer data to third-party analytics services, inventory which platforms receive it — that copy counts too.",
+    "For a mining operation, I'd make the pool connection today's first check. For developers who've used that obfuscator, the returned code deserves attention before it goes anywhere near production. Hope your Monday starts quietly.",
+    "five twenty-two AM, brought to you by Lab five twenty-two, a technology partner for mid-market businesses, providing cyber security services and enterprise operational software. Find us at lab five twenty-two dot co dot uk."
+  ],
+  "sources": {
+    "cves": [],
+    "news": [
+      {
+        "id": "74628c87-e2a4-4d5c-be38-8b117faa813d",
+        "url": "https://databreaches.net/2026/11/29/new-balance-japan-data-breach-exposes-3-74-million-customer-records-after-karte-cyberattack/",
+        "title": "New Balance Japan Data Breach Exposes 3.74 Million Customer Records After KARTE Cyberattack",
+        "source": "DataBreaches.net"
+      },
+      {
+        "id": "77661e74-92d7-4230-bc77-c4bec5b916e8",
+        "url": "https://news.risky.biz/risky-bulletin-bgp-attack-hijacks-bitcoin-mining/",
+        "title": "Risky Bulletin: BGP attack hijacks Bitcoin mining",
+        "source": "Risky Business News"
+      },
+      {
+        "id": "21bea3b6-981f-47e1-b840-f209b45157bc",
+        "url": "https://isc.sans.edu/diary/rss/33556",
+        "title": "Backdoored PHP Obfuscator, (Sun, Nov 29th)",
+        "source": "SANS ISC"
+      },
+      {
+        "id": "e332d49e-3b7e-4c94-9007-71fd33798c68",
+        "url": "https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/",
+        "title": "Cryptographers form review group in the midst of rumors over encryption discoveries",
+        "source": "CyberScoop"
+      },
+      {
+        "id": "9a2343e1-1b29-446c-8cf6-bdfb51b9c2fc",
+        "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+        "title": "New Balance Japan suffers breach exposing 3.7 million customer records",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "454009c2-a1e8-4fdf-9be0-eed581b817cf",
+        "url": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
+        "title": "Hackers Got Into the Air Force Cloud Computing System but Critical Parts Not Impacted",
+        "source": "SecurityWeek"
+      }
+    ]
+  }
+}
