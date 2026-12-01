@@ -1,0 +1,119 @@
+{
+  "day": "2026-12-01",
+  "title": "Patched doesn't mean clean",
+  "overview": "React2Keys has stolen more than fifty thousand credentials, while automated attacks are hitting WP Rocket sites. There are fresh Cacti patches, exposed AWS keys at easyDNS, and an unresolved N-central upgrade flaw — with stolen access that can outlive a patch.",
+  "duration_s": 390,
+  "chars": 5562,
+  "audio": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-01.mp3",
+  "script": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-01.md",
+  "paragraphs": [
+    "Good morning, it's 5:22 AM. Tuesday, the first of December, twenty twenty-six.",
+    "Someone's turned a year-old React flaw into a credential-stripping production line. CloudSEK got inside the attacker's infrastructure and found evidence of more than fifty thousand credentials stolen from at least nineteen thousand hosts across four hundred organisations. Ten days' work, from November the ninth to the nineteenth.",
+    "The campaign's called React2Keys. It exploits React2Shell, CVE-2025-55182, which lets an unauthenticated attacker run code through vulnerable React Server Components, including in Next.js applications. Those app servers often hold the credentials for everything behind them. Getting a shell is just the entrance fee.",
+    "The targeting is quick: six public Certificate Transparency logs polled every three minutes, then checks for Next.js. A new certificate can put a deployment in the queue within minutes. Stolen credentials are tested and ranked by value; stolen Claude Code tokens pay for AI requests on the victims' accounts. That's particularly grubby: rob you, then put the processing bill on your tab. Some compromises reached cloud identities and secrets managers beyond the original server.",
+    "If you run an affected public-facing application, patch it, but I'd treat that as containment, not recovery. Revoke exposed credentials and audit cloud and AI-platform usage. Check for unauthorised SSH keys too: the attacker planted them for persistence. Closing the original hole doesn't cancel those keys.",
+    "And that distinction matters on WordPress this morning. Attackers are exploiting WP Rocket, the caching and performance plugin, through a public endpoint that doesn't properly validate incoming data. They can make the site download and execute attacker PHP without logging in.",
+    "CVE-2026-125812 affects versions before 3 point 24 point 2 when either LazyLoad for CSS background images or Host Fonts Locally is enabled; both are off by default. Patchstack saw manual attempts on November the twenty-fifth, then automated campaigns the next day, and has blocked more than twenty-five thousand malicious requests. Attackers sometimes hit both feature paths in one request. Why guess which door's open? Upgrade to 3 point 24 point 2 or later; if you can't, disable both options. The fix has been available since November the nineteenth, but it won't remove PHP already planted. I'd want suspicious requests and outbound connections reviewed before calling a compromised site clean.",
+    "There's movement on the Cacti patch we were waiting for: fixes are available, destined for 1 point 2 point 32, and Previdian has counted nearly eighteen hundred exploitation attempts since November the twenty-seventh. Apply the patches; Cacti also now credits a private disclosure on November the nineteenth, before the public exploit appeared.",
+    "And CISA has now put the Rejetto HFS flaw we covered into KEV, with a federal fix deadline of Thursday, December the third. Its other addition is exploited information disclosure in TYPO3: the federal deadline is December the fourteenth, with fixes in 14 point 3 point 12 or, on older branches, 13 point 4 point 40, 12 point 4 point 52, 11 point 5 point 57 and 10 point 4 point 63.",
+    "Away from web-server entry points, there's stolen access already in circulation: domain registrar easyDNS says a breach of its AWS account exposed customer information and AWS keys stored for easyRoute53, with some keys already used without authorisation. If you stored one there, rotate it now and review CloudTrail and IAM for unexpected activity; easyMail password hashes were also exposed, so change that password and any reuse.",
+    "And on the consoles holding wider access, Rapid7 has disclosed CVE-2026-125958 in N-central: unsigned upgrade packages run as root, with a full-chain demonstration against 2026 point 3 point 1 point 10 and no resolution listed for this flaw. Ensure 2026 point 3 Hotfix 3 is installed to break the earlier unauthenticated entry route, and ask N-able support about this remaining exposure — 'no known resolution' isn't the answer you want on a remote-management appliance.",
+    "Then there's AI's role in attacks: the UK government says hackers used AI tools in the DWP attack that took public-facing services offline last Thursday. Prime minister Andy Burnham says there's no evidence yet of personal-data theft and has requested a rapid cross-government review; 'AI-enabled' still doesn't tell us how they got in.",
+    "A more specific use comes from Godfather Tech, an Android fraud kit impersonating a hundred and eighty-two banks and using AI to assess victims' financial standing, with campaigns already active. On managed Android devices, block sideloading and audit accessibility-service permissions.",
+    "But old-fashioned exploitation hasn't retired: Zscaler blocked over seven point four million IoT malware transactions, up nearly fifty-four per cent year on year, with routers taking roughly seventy per cent of device-targeted attacks. Old Zyxel router and Hikvision camera flaws led the exploitation traffic; retire unsupported devices and keep management interfaces off the public internet.",
+    "I'd put exposed app servers ahead of routine work today. Where there's evidence of compromise, keep the recovery job open after the patch: the credentials need their own reckoning. Hope your Tuesday starts quietly.",
+    "five twenty-two AM, brought to you by Lab five twenty-two, a technology partner for mid-market businesses, providing cyber security services and enterprise operational software. Find us at lab five twenty-two dot co dot uk."
+  ],
+  "sources": {
+    "cves": [
+      "CVE-2026-125160",
+      "CVE-2026-61500"
+    ],
+    "news": [
+      {
+        "id": "3611538d-a922-4d06-89a0-401fa8595ef7",
+        "url": "https://www.darkreading.com/mobile-security/android-fraud-toolkit-182-banks-crosshairs",
+        "title": "Android Fraud Toolkit Puts 182 Banks in Crosshairs",
+        "source": "Dark Reading"
+      },
+      {
+        "id": "3f35746d-4062-47e1-a4f8-990b04581cf9",
+        "url": "https://www.zscaler.com/blogs/security-research/threatlabz-2026-report-routers-cameras-and-decade-old-bugs-inside-2026-iot",
+        "title": "ThreatLabz 2026 Report: Routers, Cameras, and Decade-Old Bugs – Inside the 2026 IoT/OT Threat Increase",
+        "source": "Zscaler ThreatLabz"
+      },
+      {
+        "id": "170668ea-6b38-43dc-bea8-294ee13ea00b",
+        "url": "https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell",
+        "title": "'React2Keys' Campaign Plunders Org Credentials via React2Shell",
+        "source": "Dark Reading"
+      },
+      {
+        "id": "46750110-c63b-4a14-bb61-28ac3e796fc3",
+        "url": "https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/",
+        "title": "‘4HTTP2SHELL’ Cacti Vulnerability Exploited in Attacks",
+        "source": "SecurityWeek"
+      },
+      {
+        "id": "a3054a6e-91f5-459b-b75d-ca92e39724b5",
+        "url": "https://techcrunch.com/2026/11/30/uk-says-cyberattack-on-welfare-department-was-ai-enabled/",
+        "title": "UK says cyberattack on welfare department was ‘AI-enabled’",
+        "source": "TechCrunch security"
+      },
+      {
+        "id": "50eaa5b5-c87c-4c97-ac35-ec5713adb4fc",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+        "title": "Hackers exploit critical WordPress WP Rocket flaw to breach sites",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "564196e3-a246-4f36-bc35-c8f8dc2c34e3",
+        "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+        "title": "easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes, with Key Misuse Reported",
+        "source": "The Hacker News"
+      },
+      {
+        "id": "638a9787-efbb-4c44-aaa0-9ee6dd6a35d7",
+        "url": "https://www.rapid7.com/blog/post/ve-cve-2026-125958-n-able-n-central-privilege-escalation-via-unsigned-upgrade-packages",
+        "title": "CVE-2026-125958: N-able N-central Privilege Escalation via Unsigned Upgrade Packages",
+        "source": "Rapid7"
+      },
+      {
+        "id": "61390f75-223d-4841-95c4-2f8bdf961c7a",
+        "url": "https://www.computerweekly.com/news/366655376/Government-warns-UK-may-face-more-disruption-as-it-confirms-AI-attack-on-DWP",
+        "title": "Government warns UK may face more disruption as it confirms AI attack on DWP",
+        "source": "Computer Weekly security"
+      },
+      {
+        "id": "56e6819d-1088-4837-971e-0651c1bceab6",
+        "url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/",
+        "title": "AI-powered React2Keys campaign steals secrets from 400 organizations",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "38c036f0-2c2b-4b62-a1d7-b64fd32b9fa6",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+        "source": "CISA advisories"
+      },
+      {
+        "id": "805b17fb-e08a-474c-bdbf-75ac11ed744d",
+        "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+        "title": "easyDNS data breach exposes customer personal info, AWS keys",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "3e1c52a3-6375-4704-b1cb-4dd031b418b1",
+        "url": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
+        "title": "Android Malware Targets 182 Banks and Uses AI to Find Victims With the Most Money",
+        "source": "The Hacker News"
+      },
+      {
+        "id": "3adc1cb4-6c35-46cc-9214-5b384e0ebb42",
+        "url": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
+        "title": "UK’s Biggest-Spending Government Department Confirms It Was Hit by a Cyberattack",
+        "source": "SecurityWeek"
+      }
+    ]
+  }
+}

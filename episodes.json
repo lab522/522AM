@@ -1,5 +1,12 @@
 [
   {
+    "day": "2026-12-01",
+    "title": "Patched doesn't mean clean",
+    "duration_s": 390,
+    "audio": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-01.mp3",
+    "script": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-01.md"
+  },
+  {
     "day": "2026-11-30",
     "title": "The rigs worked, the thief got paid",
     "duration_s": 263,
