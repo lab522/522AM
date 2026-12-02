@@ -1,5 +1,12 @@
 [
   {
+    "day": "2026-12-02",
+    "title": "The response window is hours",
+    "duration_s": 335,
+    "audio": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-02.mp3",
+    "script": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-02.md"
+  },
+  {
     "day": "2026-12-01",
     "title": "Patched doesn't mean clean",
     "duration_s": 390,
