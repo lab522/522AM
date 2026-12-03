@@ -1,0 +1,156 @@
+{
+  "day": "2026-12-03",
+  "title": "Seven minutes to subscriber records",
+  "overview": "Microsoft has traced an AI-assisted ISP intrusion from first command to subscriber records in seven minutes, while a separate investigation found mass card theft at payment processors. Cryptography guidance shifts from rumours to official action, alongside urgent patches and fresh account-security updates.",
+  "duration_s": 380,
+  "chars": 5676,
+  "audio": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-03.mp3",
+  "script": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-03.md",
+  "paragraphs": [
+    "Good morning, it's 5:22 AM. Thursday, the third of December, twenty twenty-six.",
+    "Seven minutes from the first recovered command to querying subscriber records. That's Microsoft's clock on an intrusion at an unnamed internet service provider, where attackers used CyberStrikeAI, an agentic pentesting framework. Within thirteen minutes, they'd uploaded PHP shells to three more servers. Yesterday's warning about speed now has a rather uncomfortable stopwatch attached.",
+    "The way in was a custom PHP application on Linux. Once they had code execution, the attackers gathered database credentials and reached records tying subscribers' names and addresses to their network equipment. When direct outbound connections failed, they built an internal relay, with data leaving through webhook and notification services. Collection and expansion overlapped rather than waiting politely for each other.",
+    "Microsoft says that rapid adaptation points to AI assistance, not proof of complete autonomy. Containment came within hours; Microsoft also suspects AI-powered tools in seven other intrusions, without firmly linking them to this attacker. The operators have since replaced their CyberStrikeAI console with modified ARTEX, branded Hounded.",
+    "I'd check what your application account can read before shopping for another AI defence product. Database secrets in readable backups or shell histories give ordinary code execution somewhere very expensive to go. Restrict outbound destinations too, and watch for rapid command retries or unexpected internal relays. Fast wasn't quiet here.",
+    "And a separate investigation shows what happens when that approach targets the businesses handling full card details rather than individual shops. SOCRadar found an exposed criminal server holding seven hundred and thirty-seven thousand, seven hundred and ninety-three unique card numbers from three payment processors. More than four hundred thousand were unexpired; nearly a hundred and eighty-five thousand had matching CVVs.",
+    "The operator used Strix to assess payment and affiliate providers, with an OpenRouter bill of two hundred and thirty dollars and three cents. SOCRadar believes, with medium confidence, that Cairn then carried out the compromises. Eight organisations were breached overall. What bugs me is how familiar the successful routes were: default signing keys and trivial database passwords. Live credentials were public, SQL injection worked, and payment callbacks lacked authentication. If you operate a gateway or processor, those are concrete checks, not a reason to buy something with ‘agentic’ on the box.",
+    "The cryptography news needs a different response: planning brought forward, rather than incident containment. Monday's rumours now have substance. Anthropic has published a theoretical quantum attack on the maths behind ML-KEM and ML-DSA, while US agencies say frontier AI companies have disclosed discoveries affecting cryptography currently in use. They haven't firmly connected that statement to Anthropic's work alone.",
+    "Anthropic says its results have no practical consequences today, and the agencies say there's no immediate, widespread threat. But the NSA wants US national security systems to accelerate post-quantum migration immediately, ahead of the January first acquisition gate. The lattice-based standards remain unchanged. For other organisations, the NCSC says stick to its timelines and adopt its recommended post-quantum TLS profiles now, with highest-priority work complete by January first, twenty thirty-one. I'd get the public-key inventory moving and identify equipment that can't be upgraded. There's no patch button for that job.",
+    "There is one for the next lot: HPE's Networking Central On-Premises management platform has two hard-coded credential flaws rated ten point zero, allowing appliance takeover and sensitive-data access; HPE has no evidence of exploitation. Upgrade to 2 point 5 point 8 point 13, restricting management interfaces to dedicated network segments or firewall rules until then. And for application owners, Django's GeoDjango raster-field validation can allow code execution through another incomplete fix of an earlier fix. Update to 6 point 1 point 4 or 6 point 0 point 11; the supported 5 point 2 branch needs 5 point 2 point 20.",
+    "While you're deploying fixes, Chrome's later version 158 update closes two hundred and twenty-nine flaws, including twenty-one critical ones. The target is 158 point 0 point 8127 point 107 on desktop and Android; update through the appropriate updater, and relaunch the browser.",
+    "From patches to what attackers already took: pCloud Pass now confirms encrypted vault copies were accessed, and says it's fixed the vulnerability and signed out active sessions, though it still hasn't explained the way in. Affected users should replace reused master passwords and rotate stored credentials, beginning with critical accounts; changing the master password can't protect a copy already stolen. And yesterday's impending WhatsApp enforcement has started: logout is expanding to everyone on vulnerable iOS, with updated iOS also required for new registrations. Telegram's now displaying update warnings too, so chase managed-iPhone updates before users lose access.",
+    "I'd put the reachable management interfaces ahead of routine maintenance this morning. Then check that somebody owns the cryptography inventory, rather than merely knowing it ought to exist. Hope your Thursday starts gently.",
+    "five twenty-two AM, brought to you by Lab five twenty-two, a technology partner for mid-market businesses, providing cyber security services and enterprise operational software. Find us at lab five twenty-two dot co dot uk."
+  ],
+  "sources": {
+    "cves": [],
+    "news": [
+      {
+        "id": "bdf377be-1d52-4eab-a69f-db900a34916e",
+        "url": "https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095",
+        "title": "NSA pushes post-quantum cryptography, but quantum computers not the cause",
+        "source": "The Register security"
+      },
+      {
+        "id": "907280e4-011d-4770-bcbb-65fda0046dbc",
+        "url": "https://www.theregister.com/security/2026/12/02/it-only-took-13-minutes-for-miscreants-with-ai-agents-to-compromise-an-isps-servers/5314087",
+        "title": "It only took 13 minutes for miscreants with AI agents to compromise an ISP's servers",
+        "source": "The Register security"
+      },
+      {
+        "id": "bb56bb0c-b902-4d41-a9c4-84967ef835cd",
+        "url": "https://www.darkreading.com/vulnerabilities-threats/fast-but-noisy-cyberstrikeai-attack-isp",
+        "title": "Fast But Noisy CyberStrikeAI-Assisted Attack Hits ISP",
+        "source": "Dark Reading"
+      },
+      {
+        "id": "83e71441-9329-4637-8669-f503103ee946",
+        "url": "https://www.theregister.com/security/2026/12/02/thieves-steal-thousands-of-payment-cards-and-their-cvvs-in-agentic-attack-on-payment-platforms/5314012",
+        "title": "Thieves steal thousands of payment cards and their CVVs in agentic attack on payment platforms",
+        "source": "The Register security"
+      },
+      {
+        "id": "e72d3636-3a42-4d53-90cd-dec4f1924d0f",
+        "url": "https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/",
+        "title": "NSA urges faster move to quantum-resistant encryption",
+        "source": "CyberScoop"
+      },
+      {
+        "id": "16e6db49-f3cc-49b4-83d1-5f3ca1498f9f",
+        "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
+        "title": "AI pentest tool used to breach ISP’s Linux servers, steal customer data",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "28096b58-5187-4ce1-b8ea-836b761c39cc",
+        "url": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance",
+        "title": "Feds: AI firms disclosed ‘recent discoveries’ on cryptography; NSA wants quicker switch to quantum resistance",
+        "source": "The Record"
+      },
+      {
+        "id": "44faec0f-ca97-4f41-8af5-72207c918b3f",
+        "url": "https://www.cybersecuritydive.com/news/cyberattacks-ai-linux-critical-infrastructure-microsoft/876150/",
+        "title": "Attackers use AI to target Linux systems at ISP, other critical infrastructure operators",
+        "source": "Cybersecurity Dive"
+      },
+      {
+        "id": "db94f58d-3b4a-4bc6-9bcd-0fdbf69ce612",
+        "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/",
+        "title": "pCloud confirms hackers accessed encrypted password vaults",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "bb9b8282-3d42-4e4f-ad2c-8a4790d8dcb2",
+        "url": "https://databreaches.net/2026/12/02/pcloud-says-last-weeks-breach-exposed-encrypted-password-vaults/",
+        "title": "pCloud says last week’s breach exposed encrypted password vaults",
+        "source": "DataBreaches.net"
+      },
+      {
+        "id": "3192628d-1881-4998-a3b5-ba178e356889",
+        "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+        "title": "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
+        "source": "The Hacker News"
+      },
+      {
+        "id": "cf0d388e-a134-4702-ae0f-7df485a80bbd",
+        "url": "https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/",
+        "title": "Chrome 158 Update Patches 229 Vulnerabilities",
+        "source": "SecurityWeek"
+      },
+      {
+        "id": "005563b4-174a-49e5-857e-b84e2cf56ee2",
+        "url": "https://www.malwarebytes.com/blog/bugs/2026/12/21-critical-vulnerabilities-in-the-latest-chrome-update",
+        "title": "21 critical vulnerabilities in the latest Chrome update",
+        "source": "Malwarebytes Labs"
+      },
+      {
+        "id": "7f756471-f7c3-46ba-9ca2-490bee118a5d",
+        "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
+        "title": "New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation",
+        "source": "The Hacker News"
+      },
+      {
+        "id": "ff1392fd-a5b3-407c-b03b-d29f6fa2aa10",
+        "url": "https://www.infosecurity-magazine.com/news/cyberstrikeai-isp-customer-data/",
+        "title": "CyberStrikeAI Used to Compromise ISP and Access Customer Data in Minutes",
+        "source": "Infosecurity Magazine"
+      },
+      {
+        "id": "e32f74ed-1aed-4e6e-a710-2731705bbb3c",
+        "url": "https://www.malwarebytes.com/blog/mobile/2026/12/whatsapp-will-block-vulnerable-iphones-unless-you-update-ios",
+        "title": "WhatsApp will block vulnerable iPhones unless you update iOS",
+        "source": "Malwarebytes Labs"
+      },
+      {
+        "id": "5f600c7e-937e-430a-a231-0766b12dfb96",
+        "url": "https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/",
+        "title": "WhatsApp blocks logins on iPhones running older iOS versions",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "b3f86fde-1568-4ec5-a592-9aae59e92812",
+        "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
+        "title": "NCSC advises urgent action on migration to post-quantum cryptography",
+        "source": "NCSC"
+      },
+      {
+        "id": "bccd692c-b8fb-42d0-99d2-19da850d554b",
+        "url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
+        "title": "Telegram, WhatsApp Urge Users to Immediately Update Older iPhones",
+        "source": "SecurityWeek"
+      },
+      {
+        "id": "c993919e-babc-4b5d-b735-85690d1e94db",
+        "url": "https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/",
+        "title": "HPE warns of hardcoded credentials in Networking COP platform",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "1ab7e92f-e67a-445f-b04e-91bd48dc252a",
+        "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+        "title": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes",
+        "source": "The Hacker News"
+      }
+    ]
+  }
+}

@@ -1,5 +1,12 @@
 [
   {
+    "day": "2026-12-03",
+    "title": "Seven minutes to subscriber records",
+    "duration_s": 380,
+    "audio": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-03.mp3",
+    "script": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-03.md"
+  },
+  {
     "day": "2026-12-02",
     "title": "The response window is hours",
     "duration_s": 335,
