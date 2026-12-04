@@ -1,5 +1,12 @@
 [
   {
+    "day": "2026-12-04",
+    "title": "Twenty-one years behind the firewall",
+    "duration_s": 396,
+    "audio": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-04.mp3",
+    "script": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-04.md"
+  },
+  {
     "day": "2026-12-03",
     "title": "Seven minutes to subscriber records",
     "duration_s": 380,
