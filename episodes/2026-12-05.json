@@ -1,0 +1,120 @@
+{
+  "day": "2026-12-05",
+  "title": "A hard deadline for certificate chains",
+  "overview": "Chrome has set a March deadline for distrusting P-256 certificate-authority keys, turning cryptography warnings into operational work. OpenEMR and Veeam flaws are under active attack, while new exploit modules and persistent Zimbra mailbox access add to the weekend queue.",
+  "duration_s": 371,
+  "chars": 5433,
+  "audio": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-05.mp3",
+  "script": "https://raw.githubusercontent.com/lab522/522AM/main/episodes/2026-12-05.md",
+  "paragraphs": [
+    "Good morning, it's 5:22 AM. Saturday, the fifth of December, twenty twenty-six.",
+    "Thursday's cryptography warning now has a deadline for ordinary websites. From the fifteenth of March, twenty twenty-seven, Chrome will put a full-page warning in front of sites whose certificate chain contains a P-256 certificate-authority key. With HSTS, the site won't be reachable in Chrome at all. The catch is that it's the CA key that matters, not your website's own key. A perfectly respectable P-384 root doesn't save you if the intermediate underneath uses P-256.",
+    "I'd ask the certificate provider about replacement chains now, not in February. Check every CA certificate in the chain and deploy a replacement using P-384 or RSA with at least three thousand and seventy-two bits before the deadline. Moving your server key off P-256 is separate work, as is enabling hybrid post-quantum key agreement.",
+    "And the providers are shifting. Google Trust Services has made GTS R1 its default and aims to stop issuing from discouraged ECC chains by the end of next week; Let's Encrypt now recommends three-hundred-and-eighty-four-bit ECDSA defaults. Mozilla's moving Firefox away from P-256 too, without a distrust date. NIST promises a more aggressive deprecation timetable, while Cloudflare has pulled its fully post-quantum target forward from twenty twenty-nine to the end of twenty twenty-seven. Bruce Schneier says a reliable source told him P-256 is broken. That's a claim, not a publicly demonstrated practical attack, and Google's decision hasn't been established as connected to the undisclosed AI discoveries. We can act on the deadline without pretending the mystery's solved.",
+    "From a deadline months away to attacks that took barely a day: the OpenEMR bugs we covered in November are now being exploited. VulnCheck recorded one thousand and fifty-three attacks against eight flaws in the medical-records platform between the ninth and twenty-seventh of November. Both the Fee Sheet SQL injection and fax-module traversal we discussed are among them. Attackers went from stealing credentials to a verified webshell in under four minutes; another chain delivered an implant capable of dropping an SSH backdoor. The version to land on is now 8 point 5 point 0. Restrict direct internet access if that can't happen immediately, and hunt previously exposed instances using VulnCheck's indicators, especially webshells and SSH keys. None of these flaws is in KEV. I'd treat that absence as absolutely no comfort.",
+    "And the backup console needs attention alongside the patient-records server. Canada's Cyber Centre says two flaws patched in August are now being exploited in Veeam Service Provider Console, the Windows platform MSPs use to manage customers' backups. One lets a low-privilege attacker write arbitrary files and reach code execution on the management server. The other needs no login: impersonating a managed agent gets the attacker that agent's credentials. Version 9 point 2 point 1 point 33875 and earlier version-nine builds are affected; upgrade to 9 point 3 point 0 point 35057. Veeam's August advisory still hasn't marked them as exploited. I'd put this through the incident-response queue, not leave it waiting for the next comfortable change window.",
+    "The tooling is catching up elsewhere too: Rapid7's latest Metasploit release adds six modules covering actively exploited flaws, including unauthenticated Confluence deserialisation and a Catalyst SD-WAN Manager bug, with Zimbra also covered. Prioritise those patches before the weekend ends; on IOS XE, treat an SNMP write community as a credential that now hands over CLI command execution. And the Azure API Management flaw we followed last month now has an identifier, CVE-2026-139934, and a KEV listing alongside two exploited PingIDM flaws, all with a seventh-of-December deadline for US agencies. For PingIDM, the identity-management server, use 8 point 1 point 2 or 8 point 0 point 3, with 7 point 5 point 4 available on that branch—but upgrades need a configuration change too, not just the package.",
+    "Patching isn't the whole answer for mailbox persistence either: Rapid7 disclosed nine Zimbra flaws with public proof-of-concept code, five without public fixes, including a delegation bypass that preserves access through password resets and session revocation; no attacks have been reported yet. Update to the current release, then inspect mailbox access-control lists and remove loginAs grants that weren't deliberately assigned. And at the endpoint, Huntress has seen over twenty-five thousand hosts infected through ClickFix since April, with twenty-nine per cent clicking again within ten minutes; one lure was a paid Google advert for Docker leading to a workers dot dev page asking for pasted PowerShell. Hunt for winget installing Deno and new Run keys, alongside five-minute scheduled tasks; tell affected users to close the tab and stop signing in from that device until it's checked, without blame.",
+    "Before signing off a weekend patch, I'd want confirmation that the running build actually changed. For certificate work, get a named owner on the replacement-chain request rather than leaving it in a shared inbox. Hope you get a quiet Saturday.",
+    "five twenty-two AM, brought to you by Lab five twenty-two, a technology partner for mid-market businesses, providing cyber security services and enterprise operational software. Find us at lab five twenty-two dot co dot uk."
+  ],
+  "sources": {
+    "cves": [
+      "CVE-2026-139934",
+      "CVE-2026-80325",
+      "CVE-2026-80326"
+    ],
+    "news": [
+      {
+        "id": "8c972d96-71f3-4064-9bd3-fe8329eb84d3",
+        "url": "https://databreaches.net/2026/12/04/attackers-exploit-openemr-vulnerabilities-that-cisa-kev-doesnt-even-mention/",
+        "title": "Attackers exploit OpenEMR vulnerabilities that CISA KEV doesn’t even mention?",
+        "source": "DataBreaches.net"
+      },
+      {
+        "id": "fc896964-0e1b-4069-8a15-fdb2d98a1b0c",
+        "url": "https://www.theregister.com/security/2026/12/04/attackers-batter-open-source-medical-record-system-a-day-after-bugs-disclosed/5314810",
+        "title": "Attackers batter open source medical record system a day after bugs disclosed",
+        "source": "The Register security"
+      },
+      {
+        "id": "df971bbb-8871-414e-a81c-2fed94e3cde7",
+        "url": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/",
+        "title": "Chrome will stop trusting popular HTTPS certificates in March",
+        "source": "Ars Technica security"
+      },
+      {
+        "id": "540d3982-924c-478b-b30b-c249c48771aa",
+        "url": "https://cyberscoop.com/openemr-vulnerabilities-exploited-vulncheck-cisa-kev/",
+        "title": "Attackers move swiftly to exploit flaws in OpenEMR, open-source tool that serves 200 million patients",
+        "source": "CyberScoop"
+      },
+      {
+        "id": "502eefdd-2da8-4e46-b1fa-13105cf23cd3",
+        "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/",
+        "title": "Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "9aa6bb01-94b8-4b9a-92a9-a4cab7990aab",
+        "url": "https://cyberscoop.com/nist-post-quantum-encryption-standards-deprecation-timeline/",
+        "title": "NIST mulls more ‘aggressive’ timeline on PQC migration as Google phases out older forms of encryption",
+        "source": "CyberScoop"
+      },
+      {
+        "id": "c693ae75-4a72-4f04-8083-af863da390e5",
+        "url": "https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707",
+        "title": "Google, Mozilla kicking out P-256 in wake of mystery cryptographic algo weakness",
+        "source": "The Register security"
+      },
+      {
+        "id": "cb355ae0-772a-485a-9fd9-aa8399268f65",
+        "url": "https://www.rapid7.com/blog/post/pt-cisco-atlassian-and-zimbra-etr-coverage-in-a-15-module-release",
+        "title": "Cisco, Atlassian, and Zimbra ETR coverage in a 15-module release",
+        "source": "Rapid7"
+      },
+      {
+        "id": "eda279d0-feea-45d1-bf3d-1ce776baa1ce",
+        "url": "https://www.huntress.com/blog/clickfix-incident-response",
+        "title": "ClickFix Incident Response: A No-Shame Playbook | Huntress",
+        "source": "Huntress"
+      },
+      {
+        "id": "5685ba11-5d6f-42d5-afa8-d0b44d1ebb41",
+        "url": "https://therecord.media/cryptography-google-chrome-security",
+        "title": "Chrome to ditch widely used cryptography as rumors of ‘break’ circulate",
+        "source": "The Record"
+      },
+      {
+        "id": "e41fc767-99c4-4765-8f5b-4cd5bbad8977",
+        "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/",
+        "title": "OpenEMR healthcare software bugs exploited for credential theft",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "28874ba9-d53e-4664-9f4c-1f903e00c5fe",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+        "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+        "source": "CISA advisories"
+      },
+      {
+        "id": "c07f1b74-7fdf-427c-a2b7-31f98e5771ff",
+        "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/",
+        "title": "Hackers now exploiting critical Veeam flaws patched in August",
+        "source": "BleepingComputer"
+      },
+      {
+        "id": "cb702c57-35b1-4770-b6dc-0bb0e9f59f6a",
+        "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+        "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+        "source": "The Hacker News"
+      },
+      {
+        "id": "c06be5d0-cab6-432e-8fd8-96abd0054ba9",
+        "url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
+        "title": "New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
+        "source": "The Hacker News"
+      }
+    ]
+  }
+}
